@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dev Ava — Developer, Creator & Digital Community</title>
+<meta name="description" content="Dev Ava — Personal developer portfolio, YouTube creator and digital community.">
+<meta name="author" content="Dev Ava">
+<meta name="theme-color" content="#05060f">
+<link rel="canonical" href="https://yourdomain.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dev Ava — Developer, Creator & Digital Community">
+<meta property="og:description" content="Personal developer portfolio, YouTube creator and digital community.">
+<meta property="og:url" content="https://yourdomain.com/">
+<meta property="og:image" content="https://yourdomain.com/og-image.jpg">
+<meta property="og:site_name" content="Dev Ava">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dev Ava — Developer, Creator & Digital Community">
+<meta name="twitter:description" content="Personal developer portfolio, YouTube creator and digital community.">
+<meta name="twitter:image" content="https://yourdomain.com/og-image.jpg">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a0d1f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Poppins,Arial' font-weight='800' font-size='30' fill='url(%23g)'%3EDA%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Dev Ava",
+  "url": "https://yourdomain.com/",
+  "image": "https://yourdomain.com/og-image.jpg",
+  "sameAs": ["[YOUR TELEGRAM LINK]", "[YOUR YOUTUBE LINK]"],
+  "jobTitle": "Developer",
+  "description": "Personal developer portfolio and digital community."
+}
+</script>
+
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg-deep: #05060f; --bg-navy: #0a0d1f;
+    --purple: #8b5cf6; --purple-2: #a855f7;
+    --blue: #3b82f6; --cyan: #22d3ee;
+    --text: #e8eaf6; --text-dim: #9aa0c0;
+    --glass: rgba(255,255,255,0.045);
+    --glass-border: rgba(255,255,255,0.10);
+    --radius: 22px;
+    --grad-main: linear-gradient(135deg,#a855f7 0%,#6366f1 45%,#22d3ee 100%);
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { font-family:'Poppins',system-ui,-apple-system,sans-serif; background:var(--bg-deep); color:var(--text); line-height:1.65; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+
+  .skip-link { position:absolute; top:-60px; left:16px; z-index:999; background:var(--purple); color:#fff; padding:10px 18px; border-radius:0 0 12px 12px; text-decoration:none; font-weight:600; transition:top .3s; }
+  .skip-link:focus { top:0; }
+
+  .bg-orbs { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+  .orb { position:absolute; border-radius:50%; filter:blur(110px); opacity:.55; will-change:transform; }
+  .orb-1 { width:520px; height:520px; background:radial-gradient(circle,#8b5cf6 0%,transparent 70%); top:-180px; left:-120px; animation:floatOrb 14s ease-in-out infinite; }
+  .orb-2 { width:460px; height:460px; background:radial-gradient(circle,#22d3ee 0%,transparent 70%); top:30%; right:-160px; animation:floatOrb 18s ease-in-out infinite reverse; }
+  .orb-3 { width:420px; height:420px; background:radial-gradient(circle,#3b82f6 0%,transparent 70%); bottom:-160px; left:25%; animation:floatOrb 16s ease-in-out infinite; }
+  @keyframes floatOrb { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(40px,-50px) scale(1.08);} }
+
+  .bg-grid { position:fixed; inset:0; z-index:-1;
+    background-image:linear-gradient(rgba(139,92,246,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.05) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%);
+    -webkit-mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%);
+    pointer-events:none; }
+
+  .navbar { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:18px clamp(20px,5vw,64px); background:rgba(5,6,15,.55); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-bottom:1px solid rgba(255,255,255,.06); transition:background .35s,padding .35s; }
+  .navbar.scrolled { background:rgba(5,6,15,.85); padding:12px clamp(20px,5vw,64px); }
+
+  .logo { font-weight:800; font-size:1.25rem; letter-spacing:2px; background:var(--grad-main); -webkit-background-clip:text; background-clip:text; color:transparent; user-select:none; text-decoration:none; }
+
+  .nav-links { display:flex; gap:28px; align-items:center; }
+  .nav-links a { color:var(--text-dim); text-decoration:none; font-weight:600; font-size:.92rem; position:relative; padding:4px 0; transition:color .25s; }
+  .nav-links a:hover, .nav-links a.active { color:#fff; }
+  .nav-links a::after { content:''; position:absolute; left:0; bottom:-4px; width:100%; height:2px; border-radius:2px; background:var(--grad-main); transform:scaleX(0); transform-origin:left; transition:transform .3s; }
+  .nav-links a:hover::after, .nav-links a.active::after { transform:scaleX(1); }
+
+  .nav-right { display:flex; align-items:center; gap:14px; }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; font-family:inherit; font-weight:600; font-size:.95rem; padding:12px 26px; border-radius:999px; border:none; cursor:pointer; text-decoration:none; white-space:nowrap; transition:transform .25s,box-shadow .25s,filter .25s; min-height:44px; }
+  .btn-primary { background:var(--grad-main); color:#fff; box-shadow:0 8px 28px rgba(139,92,246,.35); }
+  .btn-primary:hover { transform:translateY(-3px); box-shadow:0 14px 38px rgba(34,211,238,.45); filter:brightness(1.08); }
+  .btn-ghost { background:var(--glass); color:var(--text); border:1px solid var(--glass-border); backdrop-filter:blur(10px); }
+  .btn-ghost:hover { transform:translateY(-3px); border-color:rgba(139,92,246,.6); box-shadow:0 10px 30px rgba(139,92,246,.25); }
+
+  .menu-toggle { display:none; background:transparent; border:none; color:var(--text); font-size:1.6rem; cursor:pointer; line-height:1; min-width:44px; min-height:44px; }
+
+  .mobile-nav { position:fixed; top:0; right:0; height:100vh; width:min(78vw,320px); background:rgba(10,13,31,.97); backdrop-filter:blur(24px); border-left:1px solid var(--glass-border); display:flex; flex-direction:column; gap:18px; padding:90px 28px 28px; transform:translateX(110%); transition:transform .4s cubic-bezier(.22,1,.36,1); z-index:99; }
+  .mobile-nav.open { transform:translateX(0); }
+  .mobile-nav a { color:var(--text); text-decoration:none; font-weight:600; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.07); transition:color .25s,padding-left .25s; }
+  .mobile-nav a:hover { color:var(--cyan); padding-left:6px; }
+  .mobile-nav .btn { margin-top:10px; }
+
+  .nav-backdrop { position:fixed; inset:0; z-index:98; background:rgba(5,6,15,.55); backdrop-filter:blur(4px); opacity:0; pointer-events:none; transition:opacity .35s; }
+  .nav-backdrop.open { opacity:1; pointer-events:auto; }
+
+  .hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:130px 20px 80px; position:relative; }
+
+  .avatar { width:116px; height:116px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:2.1rem; letter-spacing:1px; color:#fff; background:linear-gradient(135deg,#a855f7,#6366f1 50%,#22d3ee); box-shadow:0 0 0 4px rgba(139,92,246,.25),0 18px 50px rgba(139,92,246,.45); margin-bottom:26px; animation:floatAvatar 5s ease-in-out infinite; overflow:hidden; }
+  .avatar img { width:100%; height:100%; object-fit:cover; }
+  @keyframes floatAvatar { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+
+  .badge { display:inline-flex; align-items:center; gap:9px; font-size:.78rem; font-weight:600; letter-spacing:2.4px; text-transform:uppercase; color:#c7d2fe; padding:9px 20px; border-radius:999px; background:var(--glass); border:1px solid rgba(139,92,246,.45); backdrop-filter:blur(12px); margin-bottom:26px; box-shadow:0 0 26px rgba(139,92,246,.18); }
+  .badge .dot { width:8px; height:8px; border-radius:50%; background:var(--cyan); box-shadow:0 0 12px var(--cyan); animation:pulseDot 2s ease-in-out infinite; }
+  @keyframes pulseDot { 0%,100%{opacity:1; transform:scale(1);} 50%{opacity:.5; transform:scale(.75);} }
+
+  .hero h1 { font-size:clamp(2.3rem,7vw,4.8rem); font-weight:800; line-height:1.12; letter-spacing:-.5px; margin-bottom:22px; }
+  .grad-text { background:var(--grad-main); -webkit-background-clip:text; background-clip:text; color:transparent; display:inline-block; animation:gradientShift 6s ease infinite; background-size:200% 200%; }
+  @keyframes gradientShift { 0%,100%{background-position:0% 50%;} 50%{background-position:100% 50%;} }
+
+  .hero p.lead { max-width:620px; color:var(--text-dim); font-size:clamp(.98rem,2.2vw,1.12rem); font-weight:400; margin-bottom:40px; }
+  .hero-actions { display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin-bottom:64px; }
+  .hero-actions .btn { padding:15px 34px; font-size:1rem; }
+
+  .scroll-hint { position:absolute; bottom:28px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--text-dim); font-size:.7rem; letter-spacing:2px; text-transform:uppercase; animation:bounceHint 2.4s ease-in-out infinite; }
+  .scroll-hint .mouse { width:22px; height:36px; border:2px solid rgba(255,255,255,.3); border-radius:14px; position:relative; }
+  .scroll-hint .mouse::after { content:''; position:absolute; top:7px; left:50%; transform:translateX(-50%); width:3px; height:7px; border-radius:3px; background:var(--cyan); animation:scrollWheel 1.8s ease-in-out infinite; }
+  @keyframes scrollWheel { 0%{opacity:1; transform:translate(-50%,0);} 100%{opacity:0; transform:translate(-50%,10px);} }
+  @keyframes bounceHint { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(-8px);} }
+
+  .reveal { opacity:0; transform:translateY(34px); transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1); }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .delay-1 { transition-delay:.12s; } .delay-2 { transition-delay:.24s; }
+  .delay-3 { transition-delay:.36s; } .delay-4 { transition-delay:.48s; }
+
+  .section { padding:clamp(60px,9vw,110px) clamp(20px,5vw,64px); max-width:1200px; margin:0 auto; }
+  .section-head { text-align:center; margin-bottom:clamp(40px,6vw,70px); }
+  .section-head .eyebrow { font-size:.75rem; letter-spacing:3px; text-transform:uppercase; color:var(--cyan); font-weight:600; margin-bottom:12px; }
+  .section-head h2 { font-size:clamp(1.7rem,4.5vw,2.7rem); font-weight:800; letter-spacing:-.4px; }
+
+  .about-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:34px; align-items:center; }
+  .about-text p { color:var(--text-dim); font-weight:400; margin-bottom:16px; }
+  .about-text h3 { font-size:1.4rem; margin-bottom:14px; color:#fff; }
+  .skill-list { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+  .skill-pill { font-size:.82rem; font-weight:600; padding:8px 16px; border-radius:999px; background:var(--glass); border:1px solid var(--glass-border); color:#c7d2fe; transition:transform .25s,border-color .25s; }
+  .skill-pill:hover { transform:translateY(-3px); border-color:var(--cyan); }
+  .about-stats { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .stat-card { padding:26px 22px; border-radius:18px; background:var(--glass); border:1px solid var(--glass-border); backdrop-filter:blur(14px); text-align:center; transition:transform .35s,border-color .35s; }
+  .stat-card:hover { transform:translateY(-6px); border-color:rgba(139,92,246,.45); }
+  .stat-card .num { font-size:1.9rem; font-weight:800; background:var(--grad-main); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .stat-card .lbl { font-size:.82rem; color:var(--text-dim); margin-top:4px; }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:26px; }
+  .card { position:relative; padding:38px 32px; border-radius:var(--radius); background:var(--glass); border:1px solid var(--glass-border); backdrop-filter:blur(16px); overflow:hidden; transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s,border-color .4s; }
+  .card::before { content:''; position:absolute; inset:0; border-radius:inherit; padding:1.5px; background:var(--grad-main); -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; opacity:0; transition:opacity .4s; pointer-events:none; }
+  .card::after { content:''; position:absolute; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle,rgba(139,92,246,.28),transparent 70%); top:-90px; right:-90px; filter:blur(30px); opacity:0; transition:opacity .45s; pointer-events:none; }
+  .card:hover { transform:translateY(-10px); border-color:rgba(139,92,246,.35); box-shadow:0 24px 60px rgba(5,6,15,.65),0 0 40px rgba(139,92,246,.16); }
+  .card:hover::before,.card:hover::after { opacity:1; }
+  .card-icon { width:62px; height:62px; border-radius:16px; display:grid; place-items:center; margin-bottom:24px; background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(34,211,238,.16)); border:1px solid rgba(139,92,246,.35); transition:transform .4s,box-shadow .4s; }
+  .card:hover .card-icon { transform:scale(1.08) rotate(-4deg); box-shadow:0 0 26px rgba(34,211,238,.35); }
+  .card-icon svg { width:28px; height:28px; stroke:#c7d2fe; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .card h3 { font-size:1.25rem; font-weight:600; margin-bottom:10px; color:#fff; }
+  .card p { color:var(--text-dim); font-size:.94rem; font-weight:400; line-height:1.7; }
+
+  .project-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
+  .project-card { position:relative; border-radius:var(--radius); overflow:hidden; background:var(--glass); border:1px solid var(--glass-border); backdrop-filter:blur(14px); transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s,border-color .4s; }
+  .project-card:hover { transform:translateY(-8px); border-color:rgba(34,211,238,.4); box-shadow:0 20px 50px rgba(5,6,15,.6),0 0 36px rgba(34,211,238,.15); }
+  .project-thumb { height:170px; display:grid; place-items:center; font-size:.85rem; font-weight:600; letter-spacing:1px; color:rgba(255,255,255,.75); background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(34,211,238,.25)); border-bottom:1px solid var(--glass-border); overflow:hidden; }
+  .project-thumb img { width:100%; height:100%; object-fit:cover; }
+  .project-body { padding:24px 24px 26px; }
+  .project-body h3 { font-size:1.1rem; margin-bottom:8px; color:#fff; }
+  .project-body p { font-size:.88rem; color:var(--text-dim); margin-bottom:18px; }
+  .project-links { display:flex; gap:10px; flex-wrap:wrap; }
+  .mini-btn { font-size:.8rem; font-weight:600; padding:8px 16px; border-radius:999px; text-decoration:none; color:#c7d2fe; background:rgba(139,92,246,.14); border:1px solid rgba(139,92,246,.35); transition:transform .25s,background .25s; }
+  .mini-btn:hover { transform:translateY(-3px); background:rgba(139,92,246,.28); }
+
+  .social-wrap { display:flex; flex-wrap:wrap; gap:18px; justify-content:center; }
+  .social-btn { display:inline-flex; align-items:center; gap:12px; padding:16px 30px; border-radius:999px; text-decoration:none; font-weight:600; font-size:.98rem; color:var(--text); background:var(--glass); border:1px solid var(--glass-border); backdrop-filter:blur(14px); transition:transform .3s,box-shadow .3s,border-color .3s; }
+  .social-btn svg { width:22px; height:22px; }
+  .social-btn.tg:hover { transform:translateY(-5px); border-color:#29b6f6; box-shadow:0 12px 34px rgba(41,182,246,.32); }
+  .social-btn.yt:hover { transform:translateY(-5px); border-color:#ff0033; box-shadow:0 12px 34px rgba(255,0,51,.30); }
+
+  footer { border-top:1px solid rgba(255,255,255,.07); padding:38px 20px; text-align:center; color:var(--text-dim); font-size:.86rem; font-weight:400; }
+  footer .brand-mini { display:inline-block; font-weight:800; letter-spacing:1.5px; background:var(--grad-main); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:8px; }
+  footer .rights { opacity:.7; margin-top:4px; }
+
+  @media (max-width:900px) { .about-grid { grid-template-columns:1fr; } }
+  @media (max-width:820px) {
+    .nav-links { display:none; }
+    .nav-right .btn { display:none; }
+    .menu-toggle { display:block; }
+    .cards { grid-template-columns:1fr; }
+    .hero { padding-top:110px; }
+    .scroll-hint { display:none; }
+  }
+  @media (max-width:480px) {
+    .hero-actions { flex-direction:column; width:100%; }
+    .hero-actions .btn { width:100%; }
+    .about-stats { grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    .reveal { opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="navbar" id="navbar">
+  <a href="#top" class="logo" id="navLogo" aria-label="Dev Ava Home">DEV AVA</a>
+  <nav class="nav-links" aria-label="Primary navigation">
+    <a href="#about">About</a>
+    <a href="#community">Community</a>
+    <a href="#projects">Projects</a>
+    <a href="#social">Social</a>
+  </nav>
+  <div class="nav-right">
+    <a href="#community" class="btn btn-primary" id="navJoinBtn">Join Community</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+  <a href="#about">About</a>
+  <a href="#community">Community</a>
+  <a href="#projects">Projects</a>
+  <a href="#social">Social</a>
+  <a href="#community" class="btn btn-primary">Join Community</a>
+</nav>
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="avatar reveal" id="heroAvatar" aria-hidden="true">DA</div>
+    <span class="badge reveal" id="heroBadge"><span class="dot"></span> WELCOME TO MY DIGITAL WORLD</span>
+    <h1 class="reveal delay-1" id="heroTitle">Hello, I'm <span class="grad-text">Dev Ava</span></h1>
+    <p class="lead reveal delay-2" id="heroLead"></p>
+    <div class="hero-actions reveal delay-3" id="heroActions"></div>
+    <div class="scroll-hint" aria-hidden="true">
+      <span class="mouse"></span>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section-head reveal">
+      <div class="eyebrow" id="aboutEyebrow">About Me</div>
+      <h2 id="aboutTitle">Who Is Dev Ava?</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal delay-1" id="aboutText"></div>
+      <div class="about-stats reveal delay-2" id="aboutStats"></div>
+    </div>
+  </section>
+
+  <section class="section" id="community">
+    <div class="section-head reveal">
+      <div class="eyebrow" id="featuresEyebrow">What I Offer</div>
+      <h2 id="featuresTitle">Explore My Digital Space</h2>
+    </div>
+    <div class="cards" id="featureCards"></div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="section-head reveal">
+      <div class="eyebrow" id="projectsEyebrow">Portfolio</div>
+      <h2 id="projectsTitle">Featured Projects</h2>
+    </div>
+    <div class="project-grid" id="projectGrid"></div>
+  </section>
+
+  <section class="section" id="social">
+    <div class="section-head reveal">
+      <div class="eyebrow" id="socialEyebrow">Connect With Me</div>
+      <h2 id="socialTitle">Follow & Join</h2>
+    </div>
+    <div class="social-wrap reveal delay-1" id="socialWrap"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="brand-mini" id="footerBrand">DEV AVA</div>
+  <div id="footerCopy">© 2026 Dev Ava.</div>
+  <div class="rights" id="footerRights">All Rights Reserved.</div>
+</footer>
+
+<!-- ============================================================
+     FIREBASE SDK (v10 modular — CDN)
+     ============================================================ -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ---------- 🔥 আপনার Firebase কনফিগ এখানে বসান ---------- */
+const firebaseConfig = {
+  apiKey: "AIzaSyCTl5H6YfUdBQsm2js66mUJXTAfrGgsgvY",
+  authDomain: "protocol-e0d1b.firebaseapp.com",
+  projectId: "protocol-e0d1b",
+  storageBucket: "protocol-e0d1b.firebasestorage.app",
+  messagingSenderId: "66953788062",
+  appId: "1:66953788062:web:18a53ea0c2e637f317198f",
+  measurementId: "G-Q713QT5G6K"
+};
+/* --------------------------------------------------------- */
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+/* ---------- ডিফল্ট কনটেন্ট (Firestore খালি থাকলে এগুলো দেখাবে) ---------- */
+const DEFAULT_CONTENT = {
+  hero: {
+    avatarText: "DA",
+    avatarImage: "",
+    badge: "WELCOME TO MY DIGITAL WORLD",
+    title: "Hello, I'm <span class=\"grad-text\">Dev Ava</span>",
+    lead: "A passionate developer building modern digital experiences, sharing knowledge, and growing a supportive community around technology and creativity.",
+    telegramUrl: "[YOUR TELEGRAM LINK]",
+    youtubeUrl: "[YOUR YOUTUBE LINK]",
+    telegramLabel: "Telegram Community",
+    youtubeLabel: "YouTube Channel"
+  },
+  about: {
+    eyebrow: "About Me",
+    title: "Who Is Dev Ava?",
+    heading: "Developer, Creator & Community Builder",
+    paragraphs: [
+      "আমি একজন ডেভেলপার এবং কনটেন্ট ক্রিয়েটর — আধুনিক ওয়েব প্রযুক্তি, ডিজিটাল প্রোডাক্ট এবং শেখার সম্প্রদায় গড়ে তুলতে ভালোবাসি।",
+      "আমি বিশ্বাস করি শেখা সবচেয়ে ভালো হয় শেয়ার করার মাধ্যমে। তাই আমার কমিউনিটি ও ইউটিউব চ্যানেলে নিয়মিত টিউটোরিয়াল শেয়ার করি।"
+    ],
+    skills: ["HTML5","CSS3","JavaScript","Responsive Design","UI / UX","Web Performance","SEO Basics"],
+    stats: [
+      { num: "10+", label: "Projects Built" },
+      { num: "1K+", label: "Community Members" },
+      { num: "50+", label: "Tutorials Shared" },
+      { num: "24/7", label: "Support & Learning" }
+    ]
+  },
+  features: {
+    eyebrow: "What I Offer",
+    title: "Explore My Digital Space",
+    cards: [
+      { title: "My Community", text: "Join and connect with a growing community of developers, learners and creators.", icon: "users" },
+      { title: "Latest Videos", text: "Watch the latest YouTube content — tutorials, project walkthroughs and practical tips.", icon: "video" },
+      { title: "Digital World", text: "Explore technology, digital projects and creative experiments.", icon: "globe" }
+    ]
+  },
+  projects: {
+    eyebrow: "Portfolio",
+    title: "Featured Projects",
+    items: [
+      { title: "Dev Ava Landing Page", text: "A premium dark-mode personal landing page built with pure HTML, CSS and JavaScript.", image: "", liveUrl: "#", sourceUrl: "#" },
+      { title: "Community Dashboard", text: "A clean dashboard concept for managing community members, content and announcements.", image: "", liveUrl: "#", sourceUrl: "#" },
+      { title: "YouTube Content Kit", text: "Thumbnails, intro cards and description templates for developers creating video content.", image: "", liveUrl: "#", sourceUrl: "#" }
+    ]
+  },
+  social: {
+    eyebrow: "Connect With Me",
+    title: "Follow & Join",
+    telegramUrl: "[YOUR TELEGRAM LINK]",
+    youtubeUrl: "[YOUR YOUTUBE LINK]"
+  },
+  footer: {
+    brand: "DEV AVA",
+    copyright: "© 2026 Dev Ava.",
+    rights: "All Rights Reserved."
+  },
+  nav: {
+    logo: "DEV AVA",
+    joinLabel: "Join Community",
+    joinUrl: "#community"
+  }
+};
+
+/* ---------- আইকন ম্যাপ ---------- */
+const ICONS = {
+  users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  video: '<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/>',
+  code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+  star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'
+};
+
+const TELEGRAM_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.4a1.5 1.5 0 0 0-1.56-.23L3.3 10.9a1.5 1.5 0 0 0 .06 2.8l4.3 1.45 1.62 5.1a1.5 1.5 0 0 0 2.62.55l2.2-2.35 4.36 3.2a1.5 1.5 0 0 0 2.36-.9l2.2-14.9a1.5 1.5 0 0 0-.08-1.45ZM9.6 14.3l8.9-6.6-6.9 7.7-.3 3.1-1.7-4.2Z"/></svg>';
+const YOUTUBE_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.9a3 3 0 0 0-2.1-2.1C19.5 4.3 12 4.3 12 4.3s-7.5 0-9.4.5A3 3 0 0 0 .5 6.9 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.1 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.1ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>';
+
+/* ---------- রেন্ডার ফাংশন ---------- */
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function safeUrl(u) { return (u && /^(https?:|\/|#|mailto:|tel:)/i.test(u.trim())) ? u.trim() : "#"; }
+
+function renderContent(c) {
+  // Nav
+  const navLogo = document.getElementById("navLogo");
+  if (navLogo) navLogo.textContent = c.nav.logo;
+  const joinBtn = document.getElementById("navJoinBtn");
+  if (joinBtn) { joinBtn.textContent = c.nav.joinLabel; joinBtn.href = safeUrl(c.nav.joinUrl); }
+
+  // Hero
+  const heroAvatar = document.getElementById("heroAvatar");
+  if (c.hero.avatarImage) {
+    heroAvatar.innerHTML = `<img src="${esc(safeUrl(c.hero.avatarImage))}" alt="Avatar">`;
+  } else {
+    heroAvatar.textContent = c.hero.avatarText || "DA";
+  }
+  const badge = document.getElementById("heroBadge");
+  if (badge) badge.innerHTML = `<span class="dot"></span> ${esc(c.hero.badge)}`;
+  const title = document.getElementById("heroTitle");
+  if (title) title.innerHTML = c.hero.title; // HTML allowed for gradient span
+  const lead = document.getElementById("heroLead");
+  if (lead) lead.textContent = c.hero.lead;
+
+  const actions = document.getElementById("heroActions");
+  if (actions) {
+    actions.innerHTML = `
+      <a href="${esc(safeUrl(c.hero.telegramUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${TELEGRAM_SVG} ${esc(c.hero.telegramLabel)}</a>
+      <a href="${esc(safeUrl(c.hero.youtubeUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">${YOUTUBE_SVG} ${esc(c.hero.youtubeLabel)}</a>
+    `;
+  }
+
+  // About
+  document.getElementById("aboutEyebrow").textContent = c.about.eyebrow;
+  document.getElementById("aboutTitle").textContent = c.about.title;
+  const aboutText = document.getElementById("aboutText");
+  aboutText.innerHTML = `
+    <h3>${esc(c.about.heading)}</h3>
+    ${(c.about.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join("")}
+    <div class="skill-list">${(c.about.skills || []).map(s => `<span class="skill-pill">${esc(s)}</span>`).join("")}</div>
+  `;
+  const stats = document.getElementById("aboutStats");
+  stats.innerHTML = (c.about.stats || []).map(s => `
+    <div class="stat-card"><div class="num">${esc(s.num)}</div><div class="lbl">${esc(s.label)}</div></div>
+  `).join("");
+
+  // Features
+  document.getElementById("featuresEyebrow").textContent = c.features.eyebrow;
+  document.getElementById("featuresTitle").textContent = c.features.title;
+  const featureCards = document.getElementById("featureCards");
+  featureCards.innerHTML = (c.features.cards || []).map((card, i) => `
+    <article class="card reveal delay-${Math.min(i+1,4)}">
+      <div class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[card.icon] || ICONS.code}</svg></div>
+      <h3>${esc(card.title)}</h3>
+      <p>${esc(card.text)}</p>
+    </article>
+  `).join("");
+
+  // Projects
+  document.getElementById("projectsEyebrow").textContent = c.projects.eyebrow;
+  document.getElementById("projectsTitle").textContent = c.projects.title;
+  const projectGrid = document.getElementById("projectGrid");
+  projectGrid.innerHTML = (c.projects.items || []).map((p, i) => `
+    <article class="project-card reveal delay-${Math.min(i+1,4)}">
+      <div class="project-thumb">${p.image ? `<img src="${esc(safeUrl(p.image))}" alt="${esc(p.title)}" loading="lazy">` : "Project Preview"}</div>
+      <div class="project-body">
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.text)}</p>
+        <div class="project-links">
+          <a href="${esc(safeUrl(p.liveUrl))}" class="mini-btn" target="_blank" rel="noopener noreferrer">Live Demo</a>
+          <a href="${esc(safeUrl(p.sourceUrl))}" class="mini-btn" target="_blank" rel="noopener noreferrer">Source Code</a>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  // Social
+  document.getElementById("socialEyebrow").textContent = c.social.eyebrow;
+  document.getElementById("socialTitle").textContent = c.social.title;
+  document.getElementById("socialWrap").innerHTML = `
+    <a href="${esc(safeUrl(c.social.telegramUrl))}" target="_blank" rel="noopener noreferrer" class="social-btn tg">${TELEGRAM_SVG} Telegram</a>
+    <a href="${esc(safeUrl(c.social.youtubeUrl))}" target="_blank" rel="noopener noreferrer" class="social-btn yt">${YOUTUBE_SVG} YouTube</a>
+  `;
+
+  // Footer
+  document.getElementById("footerBrand").textContent = c.footer.brand;
+  document.getElementById("footerCopy").textContent = c.footer.copyright;
+  document.getElementById("footerRights").textContent = c.footer.rights;
+
+  // Re-observe reveals
+  document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+}
+
+/* ---------- Firebase থেকে কনটেন্ট লোড ---------- */
+async function loadContent() {
+  try {
+    const snap = await getDoc(doc(db, "content", "main"));
+    if (snap.exists()) {
+      const data = snap.data();
+      // merge with defaults so missing fields still work
+      const merged = {
+        hero: { ...DEFAULT_CONTENT.hero, ...(data.hero || {}) },
+        about: { ...DEFAULT_CONTENT.about, ...(data.about || {}) },
+        features: { ...DEFAULT_CONTENT.features, ...(data.features || {}) },
+        projects: { ...DEFAULT_CONTENT.projects, ...(data.projects || {}) },
+        social: { ...DEFAULT_CONTENT.social, ...(data.social || {}) },
+        footer: { ...DEFAULT_CONTENT.footer, ...(data.footer || {}) },
+        nav: { ...DEFAULT_CONTENT.nav, ...(data.nav || {}) }
+      };
+      renderContent(merged);
+    } else {
+      renderContent(DEFAULT_CONTENT);
+    }
+  } catch (err) {
+    console.warn("Firestore load failed, using default content:", err);
+    renderContent(DEFAULT_CONTENT);
+  }
+}
+
+loadContent();
+</script>
+
+<!-- ============================================================
+     UI Scripts (navbar, menu, reveal, scrollspy)
+     ============================================================ -->
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  const navBackdrop = document.getElementById('navBackdrop');
+  function closeMenu() {
+    mobileNav.classList.remove('open');
+    navBackdrop.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded','false');
+    menuToggle.textContent = '☰';
+  }
+  function openMenu() {
+    mobileNav.classList.add('open');
+    navBackdrop.classList.add('open');
+    menuToggle.setAttribute('aria-expanded','true');
+    menuToggle.textContent = '✕';
+  }
+  menuToggle.addEventListener('click', () => mobileNav.classList.contains('open') ? closeMenu() : openMenu());
+  navBackdrop.addEventListener('click', closeMenu);
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+  const sections = document.querySelectorAll('main section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => navObserver.observe(s));
+
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('visible'));
+  });
+</script>
+
+</body>
+</html>
